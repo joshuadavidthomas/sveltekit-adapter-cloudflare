@@ -20,6 +20,8 @@ This changelog tracks fork-owned releases of `@joshthomas/sveltekit-adapter-clou
 
 ## [Unreleased]
 
+## [0.4.0]
+
 ### Changed
 
 - **Breaking:** Rebased the fork on `@sveltejs/adapter-cloudflare` `10.0.1`. Configure deployments with `cloudflare.config.ts` instead of a Wrangler configuration file, and deploy the `.cloudflare/output/v1` build output with `cf deploy`. It requires `@sveltejs/kit` `^3.4.0`. See the [upstream changelog](https://github.com/sveltejs/kit/blob/main/packages/adapter-cloudflare/CHANGELOG.md) from 8.0.2 to 10.0.1 for the rest, such as the removal of Cloudflare Pages support and the `config`, `fallback`, and `platformProxy` options.
@@ -75,8 +77,9 @@ This changelog tracks fork-owned releases of `@joshthomas/sveltekit-adapter-clou
 - Added convention-based handler discovery via `<kit.files.src>/handlers.cloudflare.<ext>`.
 - Added explicit `handlers: 'path/to/file'` adapter option to override the convention path.
 
-[Unreleased]: https://github.com/joshuadavidthomas/sveltekit-adapter-cloudflare/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/joshuadavidthomas/sveltekit-adapter-cloudflare/compare/v0.4.0...HEAD
 [0.1.0]: https://github.com/joshuadavidthomas/sveltekit-adapter-cloudflare/releases/tag/v0.1.0
 [0.2.0]: https://github.com/joshuadavidthomas/sveltekit-adapter-cloudflare/releases/tag/v0.2.0
 [0.2.1]: https://github.com/joshuadavidthomas/sveltekit-adapter-cloudflare/releases/tag/v0.2.1
 [0.3.0]: https://github.com/joshuadavidthomas/sveltekit-adapter-cloudflare/releases/tag/v0.3.0
+[0.4.0]: https://github.com/joshuadavidthomas/sveltekit-adapter-cloudflare/releases/tag/v0.4.0

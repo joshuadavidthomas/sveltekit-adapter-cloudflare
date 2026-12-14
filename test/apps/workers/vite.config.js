@@ -4,14 +4,12 @@ import adapter from '../../../index.js';
 /** @type {import('vite').UserConfig} */
 const config = {
 	build: {
-		minify: false
+		minify: false,
+		sourcemap: true
 	},
 	plugins: [
 		sveltekit({
-			adapter: adapter({
-				config: 'config/wrangler.jsonc',
-				platform: 'src/custom-platform.js'
-			})
+			adapter: adapter({ platform: 'src/custom-platform.js' })
 		})
 	]
 };

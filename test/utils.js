@@ -8,7 +8,9 @@ export const config = {
 	timeout: process.env.CI ? 45000 : 15000,
 	webServer: {
 		command: process.env.DEV ? 'pnpm dev' : 'pnpm build && pnpm preview',
-		port: process.env.DEV ? 5173 : 8787
+		port: process.env.DEV ? 5173 : 8787,
+		// match workerd, which runs with NODE_ENV=production
+		env: process.env.DEV ? {} : { NODE_ENV: 'production' }
 	},
 	retries: process.env.CI ? 2 : number_from_env('KIT_E2E_RETRIES', 0),
 	projects: [

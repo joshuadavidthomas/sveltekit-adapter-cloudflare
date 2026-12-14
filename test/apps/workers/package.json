@@ -5,18 +5,24 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
-		"preview": "wrangler dev --config config/wrangler.jsonc --port 8787 --test-scheduled",
+		"preview": "vite preview --port 8787",
 		"test:dev": "DEV=true playwright test",
 		"test:build": "playwright test",
 		"test": "pnpm test:dev && pnpm test:build"
 	},
 	"devDependencies": {
-		"@sveltejs/kit": "^3.1.0",
+		"@opentelemetry/api": "^1.9.0",
+		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.3.0",
+		"cf": "^1.1.0",
+		"cjs-dep": "file:cjs-dep",
+		"conditions-dep": "file:conditions-dep",
 		"server-side-dep": "file:server-side-dep",
 		"svelte": "^5.57.1",
-		"vite": "^8.2.1",
-		"wrangler": "^4.151.1"
+		"vite": "^8.2.1"
 	},
-	"type": "module"
+	"type": "module",
+	"imports": {
+		"#file": "./src/routes/read/file.txt"
+	}
 }

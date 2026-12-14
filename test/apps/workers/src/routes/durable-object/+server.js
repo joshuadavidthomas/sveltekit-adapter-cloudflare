@@ -1,7 +1,7 @@
-import { env } from 'cloudflare:workers';
+import { exports } from 'cloudflare:workers';
 
 export async function GET({ url }) {
-	const stub = env.EXAMPLE_DO.get(env.EXAMPLE_DO.idFromName('test'));
+	const stub = exports.ExampleDurableObject.getByName('test');
 	if (url.searchParams.has('scheduled')) {
 		return new Response(String(await stub.last_scheduled()));
 	}

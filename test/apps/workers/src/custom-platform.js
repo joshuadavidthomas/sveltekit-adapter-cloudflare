@@ -16,8 +16,8 @@ export class ExampleDurableObject extends DurableObject {
 	}
 }
 
-export async function scheduled(controller, env) {
-	await env.EXAMPLE_DO.get(env.EXAMPLE_DO.idFromName('test')).record_scheduled(controller.cron);
+export async function scheduled(controller, env, ctx) {
+	await ctx.exports.ExampleDurableObject.getByName('test').record_scheduled(controller.cron);
 }
 
 export function queue(batch, env, ctx) {

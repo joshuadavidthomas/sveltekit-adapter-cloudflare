@@ -3,10 +3,13 @@ import adapter from '../../../index.js';
 
 /** @type {import('vite').UserConfig} */
 const config = {
-	build: {
-		minify: false
-	},
-	plugins: [sveltekit({ adapter: adapter() })]
+	plugins: [
+		sveltekit({
+			adapter: adapter({
+				worker: false
+			})
+		})
+	]
 };
 
 export default config;

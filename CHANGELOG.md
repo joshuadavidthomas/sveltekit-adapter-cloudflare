@@ -20,6 +20,13 @@ This changelog tracks fork-owned releases of `@joshthomas/sveltekit-adapter-clou
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** Rebased the fork on `@sveltejs/adapter-cloudflare` `10.0.1`. Configure deployments with `cloudflare.config.ts` instead of a Wrangler configuration file, and deploy the `.cloudflare/output/v1` build output with `cf deploy`. It requires `@sveltejs/kit` `^3.4.0`. See the [upstream changelog](https://github.com/sveltejs/kit/blob/main/packages/adapter-cloudflare/CHANGELOG.md) from 8.0.2 to 10.0.1 for the rest, such as the removal of Cloudflare Pages support and the `config`, `fallback`, and `platformProxy` options.
+- Vite now compiles the platform file as part of the server build, instead of Wrangler bundling it at deploy time. The `platform` option resolves relative to the Vite root.
+- Platform exports are available in `vite preview`, which runs the built Worker in workerd. Trigger `scheduled` at `/cdn-cgi/local/scheduled`.
+- The platform file is ignored when the adapter's `worker` option is `false`.
+
 ## [0.3.0]
 
 ### Added

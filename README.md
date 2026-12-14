@@ -10,10 +10,11 @@ This was requested upstream multiple times and at least partly explored there, b
 
 ## Compatibility
 
-| Fork version | Upstream base                        | SvelteKit | Wrangler   |
-| ------------ | ------------------------------------ | --------- | ---------- |
-| 0.3.x        | `@sveltejs/adapter-cloudflare` 8.0.1 | 3.x       | `^4.118.0` |
-| 0.1.x–0.2.x  | `@sveltejs/adapter-cloudflare` 7.2.8 | 2.x       | `^4.0.0`   |
+| Fork version | Upstream base                         | SvelteKit | Deploy config                 |
+| ------------ | ------------------------------------- | --------- | ----------------------------- |
+| 0.4.x        | `@sveltejs/adapter-cloudflare` 10.0.1 | `^3.4.0`  | `cloudflare.config.ts` (`cf`) |
+| 0.3.x        | `@sveltejs/adapter-cloudflare` 8.0.1  | 3.x       | Wrangler `^4.118.0`           |
+| 0.1.x–0.2.x  | `@sveltejs/adapter-cloudflare` 7.2.8  | 2.x       | Wrangler `^4.0.0`             |
 
 ## Installation
 
@@ -72,15 +73,30 @@ adapter({
 });
 ```
 
-Remember to declare Durable Object bindings and migrations, and any cron triggers or queue consumers, in your Wrangler configuration as usual.
+Declare Durable Object classes, cron triggers, and queue consumers in `cloudflare.config.ts` as usual. Your Worker reaches its own Durable Objects through `exports` from `cloudflare:workers` (or `ctx.exports` in a handler):
 
-The platform file is bundled by Wrangler rather than Vite, so it cannot import SvelteKit modules such as `$lib` or `$app/*`.
+```ts
+import { defineConfig, exports, triggers } from 'cf/config';
 
-These exports are wired in the adapter output, so they are not available in plain `vite dev` (where bindings to Durable Objects defined in your own worker do not work either). To test them locally, use your normal Cloudflare preview flow — for example `wrangler pages dev` for Pages or `vite build` followed by `wrangler dev` for Workers. Add `--test-scheduled` to `wrangler dev` to trigger your `scheduled` handler at `/__scheduled`.
+export default defineConfig({
+	worker: {
+		name: 'my-app',
+		compatibilityDate: '2026-11-13',
+		triggers: [triggers.scheduled({ schedule: '0 * * * *' })],
+		exports: {
+			MyDurableObject: exports.durableObject({ storage: 'sqlite' })
+		}
+	}
+});
+```
+
+Vite compiles the platform file with the rest of your server code, and the adapter writes a Worker entrypoint into `.cloudflare/output/v1` that `cf deploy` uploads.
+
+These exports are wired in the build output, so they are not available in `vite dev`. To test them locally, run `vite build` followed by `vite preview`, which runs the built Worker in workerd. Request `/cdn-cgi/local/scheduled?cron=<cron>` to trigger your `scheduled` handler.
 
 ## Runtime APIs
 
-As with upstream 8.x, your bindings are available from the [`cloudflare:workers`](https://developers.cloudflare.com/workers/runtime-apis/bindings/#importing-env-as-a-global) module, which the adapter emulates during `vite dev` and `vite preview`:
+As with upstream, your bindings are available from the [`cloudflare:workers`](https://developers.cloudflare.com/workers/runtime-apis/bindings/#importing-env-as-a-global) module, which the adapter emulates during `vite dev` and `vite preview`:
 
 ```js
 import { env } from 'cloudflare:workers';
@@ -90,7 +106,7 @@ export async function GET() {
 }
 ```
 
-Like upstream 8.x, the adapter no longer sets SvelteKit's `platform`. If you are upgrading from 0.2.x:
+Like upstream 8.x and later, the adapter no longer sets SvelteKit's `platform`. If you are upgrading from 0.2.x:
 
 | Before            | After                                            |
 | ----------------- | ------------------------------------------------ |
@@ -101,7 +117,7 @@ Like upstream 8.x, the adapter no longer sets SvelteKit's `platform`. If you are
 
 This only affects SvelteKit routes and hooks. Handlers in the platform file still receive `env` and `ctx` as arguments from Cloudflare.
 
-Run [`wrangler types`](https://developers.cloudflare.com/workers/languages/typescript/) to generate types for `cloudflare:workers`.
+Run `cf workers types` to generate types for `cloudflare:workers`.
 
 For the rest of the adapter behavior and options, see the [upstream docs](https://svelte.dev/docs/kit/adapter-cloudflare).
 

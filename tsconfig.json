@@ -13,14 +13,5 @@
 		"lib": ["es2024"],
 		"types": ["node"]
 	},
-	"include": [
-		"index.js",
-		"index.spec.js",
-		"vitest.config.js",
-		"src",
-		"utils.js",
-		"utils.spec.js",
-		"globals.d.ts",
-		"test/utils.js"
-	]
+	"include": ["*.js", "src", "globals.d.ts", "test/utils.js"]
 }
